@@ -21,6 +21,7 @@ from .add_handler import AddHandler
 from .export_session_string import ExportSessionString
 from .remove_error_handler import RemoveErrorHandler
 from .remove_handler import RemoveHandler
+from .close import Close
 from .restart import Restart
 from .run import Run
 from .start import Start
@@ -32,6 +33,7 @@ class Utilities(
     AddHandler,
     ExportSessionString,
     RemoveHandler,
+    Close,
     RemoveErrorHandler,
     Restart,
     Run,
