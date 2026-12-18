@@ -1,0 +1,1 @@
+Require the @ in a command mention, so a longer command ending with the bot username no longer triggers the handler.
