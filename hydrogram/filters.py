@@ -462,15 +462,22 @@ def command(
             without_prefix = text[len(prefix) :]
 
             for cmd in flt.commands:
+                # The mention is only a mention with the @ in front of it: making
+                #  the @ optional also matched a longer command that merely ends
+                #  with the bot username, such as /startusername for /start.
+                #  Usernames are case insensitive even when the command is not.
+                mention = rf"(?:@(?i:{re.escape(username)}))?" if username else ""
+                pattern = rf"{re.escape(cmd)}{mention}"
+
                 if not re.match(
-                    rf"^(?:{cmd}(?:@?{username})?)(?:\s|$)",
+                    rf"^(?:{pattern})(?:\s|$)",
                     without_prefix,
                     flags=0 if flt.case_sensitive else re.IGNORECASE,
                 ):
                     continue
 
                 without_command = re.sub(
-                    rf"{cmd}(?:@?{username})?\s?",
+                    rf"^{pattern}\s?",
                     "",
                     without_prefix,
                     count=1,

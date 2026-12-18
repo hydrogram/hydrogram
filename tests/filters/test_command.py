@@ -136,3 +136,28 @@ def test_no_text():
 
     m = Message()
     assert not f(c, m)
+
+
+def test_mention_needs_the_at_sign():
+    f = filters.command("start")
+
+    # A longer command that ends with the bot username is a different command.
+    m = Message("/startusername")
+    assert not f(c, m)
+
+    m = Message("/startusername a b")
+    assert not f(c, m)
+
+    m = Message("/start@username a b")
+    assert f(c, m)
+    assert m.command == ["start", "a", "b"]
+
+
+def test_mention_case_insensitive_when_command_is_case_sensitive():
+    f = filters.command("start", case_sensitive=True)
+
+    m = Message("/start@UserName")
+    assert f(c, m)
+
+    m = Message("/StArT@username")
+    assert not f(c, m)
